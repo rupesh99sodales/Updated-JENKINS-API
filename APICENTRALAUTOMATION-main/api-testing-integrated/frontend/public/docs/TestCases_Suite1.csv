@@ -1,0 +1,5 @@
+ID,Work Item Type,Title,State,Assigned To,Description,Tags,Tested User Story
+5001,Test Case,Claim submission happy path,Design,Som Patel,Submit a valid claim and verify the reference number.,Claim,101
+5002,Test Case,"Claim submission validation, errors",Design,Som Patel,Submit invalid claim data and verify validation errors.,Claim,101
+5003,Test Case,OData push to SuccessFactors,Design,Priya K,Verify the OData push delivers claim status to SuccessFactors.,Integration; Sync,102
+5004,Test Case,OAuth SAML bearer token refresh,Design,Priya K,Refresh the OAuth bearer token used to sync claim status to SuccessFactors.,Integration,102

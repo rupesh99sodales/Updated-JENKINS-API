@@ -1,0 +1,4 @@
+ID,Work Item Type,Title,Assigned To,State,Description,Acceptance Criteria,Tags
+101,User Story,"Submit disability claim, with attachments",Som Patel,Active,Claimants upload supporting documents when filing a disability claim.,"<div>Given a valid claim form<br>When the claimant submits<br>Then the claim is saved and a reference number is shown</div>",Portal; Claim
+102,User Story,Sync claim status to SuccessFactors,Som Patel,Active,Background job pushes claim status updates to the SuccessFactors HR system.,"<ul><li>Status change syncs within 5 minutes</li><li>Failed syncs retried up to 3 times</li></ul>",Integration; Sync
+103,User Story,Reviewer approves claim,Priya K,Resolved,A reviewer examines the submitted claim and records a decision.,Reviewer can approve or reject with a mandatory comment,Portal; Review

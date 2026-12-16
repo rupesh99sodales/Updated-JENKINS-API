@@ -1,0 +1,10 @@
+# Scheduled API automation
+
+1. Keep the existing Spring Boot backend running and reachable from Jenkins. Use HTTPS and restrict backend access to trusted users/agents; the existing anonymous portal session is not service authentication.
+2. Install Jenkins Pipeline, Git and Credentials Binding plugins. Configure a trusted Windows or Linux agent with label `api-tests`, JDK 17 or newer and Maven 3.9+ on PATH.
+3. Add folder-scoped credentials: `api-excel-template` (Secret file, original .xlsx/.xls), `api-basic-credentials` (Username with password). For OAuth use a separate username/password credential with client ID as username and client secret as password. Optional attachments: Secret file ZIP whose entries exactly match the workbook manifest keys.
+4. Edit the parameter defaults in the root Jenkinsfile before committing: BACKEND_URL, AUTH_TYPE, AUTH_ID, TEMPLATE_ID, TOKEN_URL, PROJECT_NAME and optional ATTACHMENTS_ID. Disable REPORT_PORTAL_ENABLED if not configured. Scheduled builds use parameter defaults, not values entered for an earlier manual build. For multiple jobs use separate branches or separate Jenkinsfiles with appropriate defaults. Never commit secret values.
+5. Push project to Git. Create Jenkins Pipeline job, select Pipeline script from SCM, Git, repository URL, branch and script path Jenkinsfile. Run Build Now once to register parameters and trigger, then verify Build with Parameters. The default trigger is daily at 09:00 Asia/Kolkata; edit cron in Jenkinsfile to change it.
+6. Reports are under build Artifacts. Restrict artifact access: existing framework reports can contain sensitive API payloads. Failed/incomplete/empty runs fail the build. Cancellation on interruption is best effort; inspect backend if agent is forcibly terminated.
+
+For isolated local development only, set ALLOW_INSECURE_HTTP=true on the agent and use the reachable HTTP backend URL (port 9090). Never use plaintext HTTP for production credentials. The standalone Java runner is built by Maven before credentials are bound. No existing frontend or backend Java source changes are required. The existing Jenkins iframe is unchanged.

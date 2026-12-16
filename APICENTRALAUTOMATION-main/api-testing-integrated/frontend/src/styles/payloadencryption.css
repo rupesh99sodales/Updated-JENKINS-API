@@ -1,0 +1,74 @@
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+.box {
+  flex: 1;
+  padding: 10px;
+  margin: 10px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+input[type="text"] {
+  padding: 10px;
+  font-size: 16px;
+  width: 80%;
+}
+
+textarea {
+  width: 80%;
+  height: 100px;
+  padding: 10px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.encodeDecode {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #63a0e2;
+  color: white;
+  border: 1px solid rgb(1,0,12);
+  border-radius: 4px;
+}
+
+.reset {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #bbeebf;
+  color: #181616;
+  border: 1px solid green;
+  border-radius: 4px;
+}
+.pageWithActionsPayloadEncrypt{
+width: 100%;
+ padding-top: 180px;
+  margin-bottom: 100px;
+}
+
+.cardpayload{
+ width: 90%;
+  max-width: 1000px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(209, 14, 14, 0.08);
+  margin: 0px auto 20px auto;
+}
+
+.copy1,
+.copy2 {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #fac0c0;
+  color: #181616;
+  border: 1px solid red;
+  border-radius: 4px;
+}

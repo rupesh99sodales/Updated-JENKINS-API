@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: api-automation-java-integrated
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 300MB
+
+server:
+  port: 9090
+
+qa:
+  runs:
+    queue-capacity: ${QA_RUN_QUEUE_CAPACITY:100}
+
+ui:
+  metrics:
+    log-directory: ${QA_UI_METRICS_DIR:logs/ui-metrics}
+    retention-days: 90
+    admin-key: ${QA_UI_METRICS_ADMIN_KEY:LocalServerCheck!}

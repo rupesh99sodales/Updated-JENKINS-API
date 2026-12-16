@@ -1,0 +1,275 @@
+/* Main UI Metrics page */
+.pageWithActions-UIMetrics {
+  width: 100%;
+  padding: 24px;
+  margin-bottom: 100px;
+  padding-top: 160px;
+}
+
+/* Main card */
+.pageWithActions-UIMetrics .metricsAdmin {
+  max-width: 1100px;
+  box-sizing: border-box;
+  background: #faf9f9;
+  border: 1px solid #e5e9f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  margin-bottom: 100px;
+}
+
+.card .metricsAdmin {
+  width: 90%;
+  max-width: 1000px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(209, 14, 14, 0.08);
+  margin: 0px auto 20px auto;
+}
+/* Page heading */
+.pageWithActions-UIMetrics .uiMetricsTitle {
+  margin: 0 0 10px;
+  color: #1f2937;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Subtitle */
+.pageWithActions-UIMetrics .uiMetricsSubtitle {
+  margin: 0 0 24px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Date, key and chart filters */
+.pageWithActions-UIMetrics .uiMetricsFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.pageWithActions-UIMetrics .uiMetricsField {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pageWithActions-UIMetrics .uiMetricsField label {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pageWithActions-UIMetrics .uiMetricsField input,
+.pageWithActions-UIMetrics .uiMetricsField select,
+.pageWithActions-UIMetrics .uiMetricsChartHeader select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 9px 12px;
+  box-sizing: border-box;
+  color: #1f2937;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.pageWithActions-UIMetrics .uiMetricsField input:focus,
+.pageWithActions-UIMetrics .uiMetricsField select:focus,
+.pageWithActions-UIMetrics .uiMetricsChartHeader select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* View metrics button */
+.pageWithActions-UIMetrics .uiMetricsRunBtn {
+  margin-top: 18px;
+  padding: 11px 20px;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pageWithActions-UIMetrics .uiMetricsRunBtn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.pageWithActions-UIMetrics .uiMetricsRunBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Error/status message */
+.pageWithActions-UIMetrics .uiMetricsStatus {
+  margin-top: 16px;
+  padding: 12px 14px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Results */
+.pageWithActions-UIMetrics .uiMetricsResults {
+  margin-top: 22px;
+}
+
+.pageWithActions-UIMetrics .uiMetricsDateRange {
+  margin-bottom: 14px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Summary cards */
+.pageWithActions-UIMetrics .uiMetricsSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* Chart section */
+.pageWithActions-UIMetrics .uiMetricsChartSection {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #e5e9f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.pageWithActions-UIMetrics .uiMetricsChartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pageWithActions-UIMetrics .uiMetricsChartHeader h2,
+.pageWithActions-UIMetrics .uiMetricsDaily h2 {
+  margin: 0 0 12px;
+  color: #1f2937;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.pageWithActions-UIMetrics .uiMetricsChartHeader h2 {
+  margin: 0;
+}
+
+.pageWithActions-UIMetrics .uiMetricsChartHeader select {
+  width: 170px;
+}
+
+/* Daily totals table */
+.pageWithActions-UIMetrics .uiMetricsDaily {
+  margin-top: 24px;
+}
+
+.pageWithActions-UIMetrics .uiMetricsTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pageWithActions-UIMetrics .uiMetricsDaily table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.pageWithActions-UIMetrics .uiMetricsDaily th {
+  text-align: left;
+  color: #374151;
+  background: #f8fafc;
+  font-weight: 600;
+  border-bottom: 1px solid #dfe3e8;
+}
+
+.pageWithActions-UIMetrics .uiMetricsDaily th,
+.pageWithActions-UIMetrics .uiMetricsDaily td {
+  padding: 10px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.pageWithActions-UIMetrics .uiMetricsDaily td {
+  color: #4b5563;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.pageWithActions-UIMetrics .uiMetricsDaily tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .pageWithActions-UIMetrics {
+    padding: 12px;
+  }
+
+  .pageWithActions-UIMetrics .metricsAdmin {
+    padding: 16px;
+    width: 100%;
+    margin-bottom: 100px;
+  }
+
+  .pageWithActions-UIMetrics .uiMetricsTitle {
+    font-size: 22px;
+  }
+
+  .pageWithActions-UIMetrics .uiMetricsChartSection {
+    padding: 12px;
+  }
+
+  .pageWithActions-UIMetrics .uiMetricsChartHeader select {
+    width: 100%;
+  }
+
+  /* UI Metrics summary card */
+  .pageWithActions-UIMetrics .uiMetricsCard {
+    background: #f7f9fc;
+    border: 1px solid #e5e9f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-sizing: border-box;
+    transition:
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+    width: 100%;
+    margin-bottom: 100px;
+  }
+
+  .pageWithActions-UIMetrics .uiMetricsCard:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Card label */
+  .pageWithActions-UIMetrics .uiMetricsCardLabel {
+    font-size: 13px;
+    color: #667085;
+    margin-bottom: 6px;
+  }
+
+  /* Card value */
+  .pageWithActions-UIMetrics .uiMetricsCardValue {
+    font-size: 25px;
+    font-weight: 700;
+    color: #18212b;
+    overflow-wrap: anywhere;
+  }
+}
