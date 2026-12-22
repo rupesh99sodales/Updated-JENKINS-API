@@ -3,7 +3,7 @@ package org.sodales;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 
-/** Retains existing %-escapes while encoding whitespace in Excel URL values and injected IDs. */
+
 public final class HttpUriUtil {
     private HttpUriUtil() {}
     public static URI fromSpreadsheet(String value) {

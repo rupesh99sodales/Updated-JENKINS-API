@@ -3,7 +3,6 @@ package org.sodales;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Variables are isolated per run, including POST-to-GET attachment chains. */
 public class GlobalVariableHandler extends JSONFilePathHandler {
     private final Map<String, String> variables = new ConcurrentHashMap<>();
 
@@ -24,7 +23,7 @@ public class GlobalVariableHandler extends JSONFilePathHandler {
         }
     }
 
-    /** Encode replacement values for a single URL path/query parameter (e.g. an MPL ID). */
+
     public String globalvariableUrlReplacer(String input) {
         if (input == null) return null;
         String output = input;
@@ -44,8 +43,7 @@ public class GlobalVariableHandler extends JSONFilePathHandler {
     public String globalvariablevaluereplacer(String input) {
         if (input == null) return null;
         String output = input;
-        // Longer placeholders first; prevents partial replacements. Never replace plain words
-        // throughout URLs: a variable called ID must not change a hostname containing ID.
+       
         for (String name : variables.keySet().stream().sorted((a,b) -> Integer.compare(b.length(),a.length())).toList()) {
             String value = variables.get(name);
             if (value == null) continue;

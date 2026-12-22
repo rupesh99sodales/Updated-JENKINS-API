@@ -7,13 +7,7 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 @Configuration
 public class AsyncConfig {
-    /**
-     * Exactly ONE worker executes API suites. The remaining submissions wait
-     * in FIFO order; cancelling the running suite frees the worker after its
-     * cleanup finally block, then the next queued suite starts.
-     * This is intentionally NOT a JVM/server restart: the in-memory queue
-     * would otherwise be destroyed.
-     */
+
     @Bean("testRunExecutor")
     public ThreadPoolTaskExecutor testRunExecutor(
             @Value("${qa.runs.queue-capacity:100}") int queueCapacity) {

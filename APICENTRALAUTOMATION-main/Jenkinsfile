@@ -1,122 +1,78 @@
+// Local Windows Jenkins. Paste into a Pipeline script (not SCM).
+// Daily schedule is configured in Jenkins UI after the first successful test.
 pipeline {
-    agent {
-        node {
-            label 'api-tests'
-            customWorkspace 'C:\\JenkinsWorkspaces\\BEPCAPI_CENTRAL_AUTOMATION'
-        }
-    }
+    agent { label 'api-tests' }
 
     tools {
-        jdk 'JDK21'
-        maven 'Maven3'
+        jdk 'JDK17'
     }
 
     environment {
+        BACKEND_URL = 'http://localhost:9090'
         ALLOW_INSECURE_HTTP = 'true'
+        RUNNER_JAR = 'C:/API-Central-Automation/runner/jenkins-runner-1.0.jar'
     }
 
     options {
-        disableConcurrentBuilds()
         skipDefaultCheckout()
+        disableConcurrentBuilds()
         timeout(time: 125, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '30'))
     }
 
     parameters {
-        string(name: 'BACKEND_URL',
-            defaultValue: 'http://localhost:9090',
-            description: 'Reachable Spring Boot URL')
-
-        choice(name: 'AUTH_TYPE',
-            choices: ['BASIC', 'OAUTH2'],
-            description: 'API authentication')
-
-        string(name: 'TEMPLATE_ID',
-            defaultValue: 'api-excel-template',
-            description: 'Secret file credential ID')
-
-        string(name: 'AUTH_ID',
-            defaultValue: 'api-basic-credentials',
-            description: 'Username/password credential ID')
-
-        string(name: 'TOKEN_URL',
-            defaultValue: '',
-            description: 'OAuth token URL')
-
-        string(name: 'GRANT_TYPE',
-            defaultValue: 'client_credentials',
-            description: 'OAuth grant')
-
-        string(name: 'ATTACHMENTS_ID',
-            defaultValue: '',
-            description: 'Optional secret ZIP file credential ID')
-
-        booleanParam(name: 'REPORT_PORTAL_ENABLED',
-            defaultValue: false,
-            description: 'Enable ReportPortal')
-
-        string(name: 'PROJECT_NAME',
-            defaultValue: '',
-            description: 'Existing ReportPortal project')
+        booleanParam(name: 'CHECK_ONLY', defaultValue: false, description: 'Only verify Java, JAR and backend; no API tests')
+        choice(name: 'AUTH_TYPE', choices: ['BASIC', 'OAUTH2'], description: 'API authentication')
+        string(name: 'TEMPLATE_ID', defaultValue: 'api-excel-template', description: 'Excel Secret file ID')
+        string(name: 'AUTH_ID', defaultValue: 'api-basic-credentials', description: 'API Username with password ID')
+        string(name: 'TOKEN_URL', defaultValue: '', description: 'OAuth token URL; empty for Basic')
+        string(name: 'GRANT_TYPE', defaultValue: 'client_credentials')
+        string(name: 'ATTACHMENTS_ID', defaultValue: '', description: 'Optional attachment ZIP Secret file ID')
+        booleanParam(name: 'REPORT_PORTAL_ENABLED', defaultValue: false)
+        string(name: 'PROJECT_NAME', defaultValue: '', description: 'Required only when ReportPortal is enabled')
     }
 
     stages {
-
-        stage('Checkout') {
+        stage('Verify local setup') {
             steps {
-                echo 'Checking out source code...'
-                checkout scm
-            }
-        }
-
-        stage('Build Java runner') {
-            steps {
-                script {
-                    if (isUnix()) {
-                        sh 'mvn -B -f jenkins/pom.xml clean package'
-                    } else {
-                        bat 'mvn -B -f jenkins/pom.xml clean package'
-                    }
-                }
+                bat '''
+                    @echo off
+                    java -version
+                    if errorlevel 1 exit /b 1
+                    if not exist "%RUNNER_JAR%" (
+                        echo Runner JAR is missing or inaccessible. Check RUNNER_JAR and the Jenkins service account.
+                        exit /b 1
+                    )
+                    java -jar "%RUNNER_JAR%" --check
+                '''
             }
         }
 
         stage('Execute API tests') {
+            when { expression { !params.CHECK_ONLY } }
             steps {
                 script {
-
+                    def attachmentsId = (params.ATTACHMENTS_ID ?: '').trim()
                     def bindings = [
-                        file(
-                            credentialsId: params.TEMPLATE_ID,
-                            variable: 'EXCEL_FILE'
-                        ),
-                        usernamePassword(
-                            credentialsId: params.AUTH_ID,
-                            usernameVariable: 'API_USER',
-                            passwordVariable: 'API_SECRET'
-                        )
+                        file(credentialsId: params.TEMPLATE_ID, variable: 'EXCEL_FILE'),
+                        usernamePassword(credentialsId: params.AUTH_ID,
+                            usernameVariable: 'API_USER', passwordVariable: 'API_SECRET')
                     ]
-
-                    if (params.ATTACHMENTS_ID.trim()) {
-                        bindings.add(
-                            file(
-                                credentialsId: params.ATTACHMENTS_ID,
-                                variable: 'ATTACHMENTS_ZIP'
-                            )
-                        )
+                    if (attachmentsId) {
+                        bindings.add(file(credentialsId: attachmentsId, variable: 'ATTACHMENTS_ZIP'))
                     }
-
-                    withCredentials(bindings) {
-
-                        if (isUnix()) {
-                            sh '''
-                                set +x
-                                java -jar jenkins/target/jenkins-runner-1.0.jar
-                            '''
-                        } else {
+                    withEnv([
+                        "REPORTS_DIR=reports/${env.BUILD_NUMBER}",
+                        "AUTH_TYPE=${params.AUTH_TYPE}",
+                        "TOKEN_URL=${params.TOKEN_URL ?: ''}",
+                        "GRANT_TYPE=${params.GRANT_TYPE ?: 'client_credentials'}",
+                        "REPORT_PORTAL_ENABLED=${params.REPORT_PORTAL_ENABLED}",
+                        "PROJECT_NAME=${params.PROJECT_NAME ?: ''}"
+                    ]) {
+                        withCredentials(bindings) {
                             bat '''
                                 @echo off
-                                java -jar jenkins\\target\\jenkins-runner-1.0.jar
+                                java -jar "%RUNNER_JAR%"
                             '''
                         }
                     }
@@ -127,10 +83,7 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts(
-                artifacts: 'reports/**',
-                allowEmptyArchive: true
-            )
+            archiveArtifacts artifacts: "reports/${env.BUILD_NUMBER}/**", allowEmptyArchive: true
         }
     }
 }
